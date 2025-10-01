@@ -1,0 +1,277 @@
+.wrapper {
+  font-family: "PP Neue Montreal", sans-serif;
+  background-color: #000;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Make taps/clicks trigger immediately and avoid double-tap zoom */
+  touch-action: manipulation;
+}
+
+/* Slideshow base */
+.wrapper :global(.slideshow) {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Invisible left/right nav zones to capture clicks */
+.wrapper :global(.nav-zone) {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  z-index: 20; /* above slide text and other non-interactive overlays */
+  pointer-events: auto;
+  /* no background to keep it invisible */
+}
+.wrapper :global(.nav-zone.left) { left: 0; }
+.wrapper :global(.nav-zone.right) { right: 0; }
+
+.wrapper :global(.slide) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  overflow: hidden;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.wrapper :global(.slide.active) {
+  visibility: visible;
+}
+
+.wrapper :global(.slide__img) {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform-origin: center;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.wrapper :global(.slide__img)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0) 40%
+  );
+}
+
+.wrapper :global(.slide__text) {
+  position: absolute;
+  bottom: 5rem;
+  left: 5rem;
+  max-width: 80%;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.wrapper :global(.slide__text-line) {
+  display: block;
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* Controls */
+.wrapper :global(.controls) {
+  position: fixed;
+  top: 5rem;
+  right: 7rem;
+  z-index: 10;
+}
+
+.wrapper :global(.controls-text) {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* Counter */
+.wrapper :global(.slide-counter) {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+
+.wrapper :global(.counter-container) {
+  position: relative;
+  min-width: 2rem;
+  height: 1.2rem;
+  overflow: hidden;
+  text-align: right;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  perspective: 600px;
+  transform-style: preserve-3d;
+}
+
+.wrapper :global(.counter-strip) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  text-align: right;
+}
+
+.wrapper :global(.counter-number) {
+  height: 1.2rem;
+  line-height: 1.2rem;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flip counter structure */
+.wrapper :global(.counter-flip) {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.wrapper :global(.flip-panel) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, filter;
+}
+
+.wrapper :global(.flip-panel span) {
+  display: block;
+  width: 100%;
+  text-align: right;
+  height: 100%;
+  line-height: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.wrapper :global(.counter-separator) {
+  width: 40px;
+  height: 1px;
+  background-color: #fff;
+  margin: 0 1rem;
+}
+
+.wrapper :global(.counter-total) {
+  min-width: 2rem;
+  text-align: left;
+}
+
+/* Info */
+.wrapper :global(.slide-info) {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  opacity: 0.7;
+  z-index: 10;
+  max-width: 15rem;
+}
+
+.wrapper :global(.slide-info-title) {
+  margin-bottom: 0.5rem;
+}
+
+/* Cursor */
+.wrapper :global(.cursor) {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: -30px;
+  margin-left: -30px;
+  z-index: 9999;
+  pointer-events: none;
+  transform: scale(0);
+  transition: transform 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.wrapper :global(.cursor-arrow) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.wrapper :global(.cursor.active) {
+  transform: scale(1);
+}
+
+.wrapper :global(.cursor.prev .cursor-arrow.prev),
+.wrapper :global(.cursor.next .cursor-arrow.next) {
+  opacity: 1;
+}
+
+/* Hover state for enhanced feedback */
+.wrapper :global(.cursor.hover) {
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .wrapper :global(.slide__text) {
+    bottom: 3rem;
+    left: 2rem;
+    max-width: 90%;
+  }
+
+  .wrapper :global(.slide__text-line) {
+    font-size: 2.5rem;
+  }
+}
+
+/* Hide custom cursor on touch devices */
+@media (pointer: coarse) {
+  .wrapper :global(.cursor) {
+    display: none;
+  }
+}

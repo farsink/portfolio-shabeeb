@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --navbar-background: #2A2A2A;
 }
 
 @theme inline {
@@ -10,16 +11,122 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-bricolage-grotesque: var(--font-bricolage-grotesque);
+  --font-oswald:var(--font-oswald)
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --navbar-background: #2A2A2A;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 6rem 6rem;
+}
+
+/* Page-level snap container */
+.snap-container {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable both-edges;
+  position: relative;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-container .snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  text-align: center;
+}
+
+/* Custom height variant for sections that need more space */
+.snap-container .snap-section.min-h-120 {
+  min-height: 120vh;
+}
+
+.snap-container .snap-section:nth-child(odd) {
+  background-color: #060606a4;
+  color: #fff;
+}
+
+.snap-container .number,
+.snap-container .slash,
+.snap-container .four {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  height: 40px;
+  width: 0px;
+}
+
+.snap-container .number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50px, -50%);
+}
+
+.snap-container .slash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 50px;
+  width: 4px;
+  background-color: currentColor;
+  transform: rotate(20deg) translate(-50%, -50%);
+}
+
+.snap-container .four {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(40px, -50%);
+  color: currentColor;
+}
+
+/* Masonry utilities */
+.masonry {
+  column-count: 1;
+  column-gap: 1.25rem; /* ~gap-5 */
+}
+
+@media (min-width: 768px) {
+  .masonry {
+    column-count: 2;
+    column-gap: 1.5rem; /* ~gap-6 */
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry {
+    column-count: 3;
+    column-gap: 2rem; /* ~gap-8 */
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 1.25rem; /* match smallest column-gap for rhythm */
+}
+/* Gallery inside snap section: ensure UI scrolls with section */
+.gallery-snap .controls,
+.gallery-snap .slide-counter,
+.gallery-snap .slide-info,
+.gallery-snap .cursor {
+  position: absolute !important;
 }

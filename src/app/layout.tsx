@@ -1,19 +1,25 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import {  Bricolage_Grotesque , Oswald } from 'next/font/google';
 import './globals.css';
+import Header from '@/components/layout/Header';
+import Background from '@/components/layout/background';
+import AppMain from '@/components/layout/AppMain';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+
+
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: '--font-bricolage-grotesque',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+const Oswalad = Oswald({
+  variable : '--font-oswald',
+  subsets:['latin'],
+  weight : ['200' , '300' ,'500' , '700']
+})
 
 export const metadata: Metadata = {
-  title: 'My Next.js App',
+  title: 'Shabeeb CS',
   description: 'A fresh Next.js application',
 };
 
@@ -25,9 +31,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${bricolageGrotesque.variable} ${Oswalad.variable} antialiased`}
       >
-        {children}
+        <Background />
+        <Header />
+        <AppMain>{children}</AppMain>
       </body>
     </html>
   );
