@@ -1,5 +1,5 @@
 .wrapper {
-  font-family: "PP Neue Montreal", sans-serif;
+  font-family: 'PP Neue Montreal', sans-serif;
   background-color: #000;
   color: #fff;
   height: 100vh;
@@ -12,6 +12,13 @@
   touch-action: manipulation;
 }
 
+/* Modern viewport units for mobile browsers - prevents content from being hidden behind address bars */
+@supports (height: 100svh) {
+  .wrapper {
+    height: 100svh;
+  }
+}
+
 /* Slideshow base */
 .wrapper :global(.slideshow) {
   position: relative;
@@ -19,6 +26,12 @@
   height: 100vh;
   overflow: hidden;
   user-select: none;
+}
+
+@supports (height: 100svh) {
+  .wrapper :global(.slideshow) {
+    height: 100svh;
+  }
 }
 
 /* Invisible left/right nav zones to capture clicks */
@@ -31,8 +44,12 @@
   pointer-events: auto;
   /* no background to keep it invisible */
 }
-.wrapper :global(.nav-zone.left) { left: 0; }
-.wrapper :global(.nav-zone.right) { right: 0; }
+.wrapper :global(.nav-zone.left) {
+  left: 0;
+}
+.wrapper :global(.nav-zone.right) {
+  right: 0;
+}
 
 .wrapper :global(.slide) {
   position: absolute;
@@ -65,7 +82,7 @@
 }
 
 .wrapper :global(.slide__img)::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
@@ -259,13 +276,17 @@
 /* Responsive */
 @media (max-width: 768px) {
   .wrapper :global(.slide__text) {
-    bottom: 3rem;
-    left: 2rem;
-    max-width: 90%;
+    bottom: 4rem;
+    left: 50%;
   }
 
   .wrapper :global(.slide__text-line) {
-    font-size: 2.5rem;
+    font-size: 2rem;
+  }
+
+  /* Extra spacing on mobile to ensure text is always visible above browser UI */
+  .wrapper :global(.slide-counter) {
+    bottom: 1rem;
   }
 }
 

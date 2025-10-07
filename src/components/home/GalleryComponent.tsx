@@ -32,52 +32,46 @@ interface GalleryProps {
 const defaultSlides: Slide[] = [
   {
     id: '1',
-    imageUrl:
-      '/home/horse-1.webp',
+    imageUrl: '/home/horse-1.webp',
     title: 'BETWEEN SHADOW',
-    subtitle: 'AND LIGHT'
+    subtitle: 'AND LIGHT',
   },
   {
     id: '2',
-    imageUrl:
-      '/home/horse-2.webp',
+    imageUrl: '/home/horse-2.webp',
     title: 'SILENCE SPEAKS',
-    subtitle: 'THROUGH FORM'
+    subtitle: 'THROUGH FORM',
   },
   {
     id: '3',
-    imageUrl:
-      '/home/horse-3.webp',
+    imageUrl: '/home/horse-3.webp',
     title: 'ESSENCE BEYOND',
-    subtitle: 'PERCEPTION'
+    subtitle: 'PERCEPTION',
   },
   {
     id: '4',
-    imageUrl:
-      '/home/horse-4.webp',
+    imageUrl: '/home/horse-4.webp',
     title: 'TRUTH IN',
-    subtitle: 'EMPTINESS'
+    subtitle: 'EMPTINESS',
   },
   {
     id: '5',
-    imageUrl:
-      '/home/horse-5.webp',
+    imageUrl: '/home/horse-5.webp',
     title: 'SURRENDER TO',
-    subtitle: 'THE VOID'
-  }
+    subtitle: 'THE VOID',
+  },
 ];
 
 export default function GalleryComponent(props: GalleryProps) {
   const {
     slides = defaultSlides,
     title = '',
-    description =
-      '',
+    description = '',
     autoPlay = true,
     autoPlayDuration = 6000,
     onSlideChange,
     className,
-    interceptScroll = true
+    interceptScroll = true,
   } = props;
 
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -96,11 +90,18 @@ export default function GalleryComponent(props: GalleryProps) {
     if (!rootEl) return;
     const els = rootEl.querySelectorAll<HTMLElement>('.slide');
     if (!els.length) return;
-    let activeIndex = Array.from(els).findIndex((el) => el.classList.contains('active'));
+    let activeIndex = Array.from(els).findIndex(el =>
+      el.classList.contains('active')
+    );
     if (activeIndex === -1) activeIndex = 0;
-    const nextIndex = direction === 1
-      ? (activeIndex < els.length - 1 ? activeIndex + 1 : 0)
-      : (activeIndex > 0 ? activeIndex - 1 : els.length - 1);
+    const nextIndex =
+      direction === 1
+        ? activeIndex < els.length - 1
+          ? activeIndex + 1
+          : 0
+        : activeIndex > 0
+          ? activeIndex - 1
+          : els.length - 1;
     const currentSlide = els[activeIndex];
     const nextSlide = els[nextIndex];
     currentSlide.classList.remove('active');
@@ -112,8 +113,11 @@ export default function GalleryComponent(props: GalleryProps) {
     // Update counter immediately in fallback path (before GSAP is ready)
     try {
       const strip = rootEl.querySelector<HTMLElement>('.counter-strip');
-      const formatted = nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`;
-      const currentPanel = strip?.querySelector<HTMLElement>('.flip-panel.current');
+      const formatted =
+        nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`;
+      const currentPanel = strip?.querySelector<HTMLElement>(
+        '.flip-panel.current'
+      );
       if (currentPanel) {
         const span = currentPanel.querySelector('span');
         if (span) span.textContent = formatted;
@@ -130,8 +134,9 @@ export default function GalleryComponent(props: GalleryProps) {
     const slidesEls = root.querySelectorAll<HTMLElement>('.slide');
     const slideImages = root.querySelectorAll<HTMLElement>('.slide__img');
     const counterStrip = root.querySelector<HTMLElement>('.counter-strip');
-    const counterContainer = root.querySelector<HTMLElement>('.counter-container');
-    
+    const counterContainer =
+      root.querySelector<HTMLElement>('.counter-container');
+
     if (!slidesEls.length) return;
 
     // Fallback navigate (non-animated) to ensure clicks work before GSAP initializes
@@ -140,11 +145,18 @@ export default function GalleryComponent(props: GalleryProps) {
       if (!rootEl) return;
       const els = rootEl.querySelectorAll<HTMLElement>('.slide');
       if (!els.length) return;
-      let activeIndex = Array.from(els).findIndex((el) => el.classList.contains('active'));
+      let activeIndex = Array.from(els).findIndex(el =>
+        el.classList.contains('active')
+      );
       if (activeIndex === -1) activeIndex = 0;
-      const nextIndex = direction === 1
-        ? (activeIndex < els.length - 1 ? activeIndex + 1 : 0)
-        : (activeIndex > 0 ? activeIndex - 1 : els.length - 1);
+      const nextIndex =
+        direction === 1
+          ? activeIndex < els.length - 1
+            ? activeIndex + 1
+            : 0
+          : activeIndex > 0
+            ? activeIndex - 1
+            : els.length - 1;
       const currentSlide = els[activeIndex];
       const nextSlide = els[nextIndex];
       currentSlide.classList.remove('active');
@@ -156,8 +168,11 @@ export default function GalleryComponent(props: GalleryProps) {
       // Update counter immediately so number is visible even without animation
       try {
         const strip = rootEl.querySelector<HTMLElement>('.counter-strip');
-        const formatted = nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`;
-        const currentPanel = strip?.querySelector<HTMLElement>('.flip-panel.current');
+        const formatted =
+          nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`;
+        const currentPanel = strip?.querySelector<HTMLElement>(
+          '.flip-panel.current'
+        );
         if (currentPanel) {
           const span = currentPanel.querySelector('span');
           if (span) span.textContent = formatted;
@@ -221,12 +236,18 @@ export default function GalleryComponent(props: GalleryProps) {
           counterStrip.appendChild(flipWrap);
 
           // Initial transforms
-          gsap.set(currentPanel, { rotateX: 0, transformOrigin: 'center bottom' });
+          gsap.set(currentPanel, {
+            rotateX: 0,
+            transformOrigin: 'center bottom',
+          });
           gsap.set(nextPanel, { rotateX: 90, transformOrigin: 'center top' });
 
           // Ensure container has perspective for 3D effect
           if (counterContainer) {
-            gsap.set(counterContainer, { perspective: 600, transformStyle: 'preserve-3d' as any });
+            gsap.set(counterContainer, {
+              perspective: 600,
+              transformStyle: 'preserve-3d' as any,
+            });
           }
         };
 
@@ -234,14 +255,15 @@ export default function GalleryComponent(props: GalleryProps) {
 
         // Reveal first slide text
         const firstSlideTextLines =
-          slidesEls[0]?.querySelectorAll<HTMLElement>('.slide__text-line') ?? [];
+          slidesEls[0]?.querySelectorAll<HTMLElement>('.slide__text-line') ??
+          [];
         gsap.to(firstSlideTextLines, {
           y: 0,
           opacity: 1,
           duration: 1.2,
           stagger: 0.1,
           delay: 0.5,
-          ease: 'textReveal'
+          ease: 'textReveal',
         });
 
         const animateCounter = (
@@ -251,8 +273,11 @@ export default function GalleryComponent(props: GalleryProps) {
         ) => {
           if (!counterStrip) return;
 
-          const currentPanel = counterStrip.querySelector<HTMLElement>('.flip-panel.current');
-          const nextPanel = counterStrip.querySelector<HTMLElement>('.flip-panel.next');
+          const currentPanel = counterStrip.querySelector<HTMLElement>(
+            '.flip-panel.current'
+          );
+          const nextPanel =
+            counterStrip.querySelector<HTMLElement>('.flip-panel.next');
           if (!currentPanel || !nextPanel) return;
 
           // Set numbers
@@ -267,11 +292,19 @@ export default function GalleryComponent(props: GalleryProps) {
           const outAngle = direction === 1 ? -90 : 90;
           const inAngle = direction === 1 ? 90 : -90;
 
-          gsap.set(currentPanel, { rotateX: 0, transformOrigin: 'center bottom' });
-          gsap.set(nextPanel, { rotateX: inAngle, transformOrigin: 'center top' });
+          gsap.set(currentPanel, {
+            rotateX: 0,
+            transformOrigin: 'center bottom',
+          });
+          gsap.set(nextPanel, {
+            rotateX: inAngle,
+            transformOrigin: 'center top',
+          });
 
           // Motion blur via filter for a snappier feel
-          gsap.set([currentPanel, nextPanel], { willChange: 'transform, filter' });
+          gsap.set([currentPanel, nextPanel], {
+            willChange: 'transform, filter',
+          });
 
           timeline
             // current flips out
@@ -281,12 +314,15 @@ export default function GalleryComponent(props: GalleryProps) {
                 rotateX: outAngle,
                 ease: 'flipOut',
                 duration: 0.5,
-                filter: 'blur(0.6px)'
+                filter: 'blur(0.6px)',
               },
               0.1
             )
             // reset current behind as the upcoming next for subsequent flips
-            .set(currentPanel, { rotateX: inAngle, transformOrigin: 'center top' })
+            .set(currentPanel, {
+              rotateX: inAngle,
+              transformOrigin: 'center top',
+            })
             // next flips in
             .to(
               nextPanel,
@@ -294,7 +330,7 @@ export default function GalleryComponent(props: GalleryProps) {
                 rotateX: 0,
                 ease: 'flipIn',
                 duration: 0.6,
-                filter: 'blur(0px)'
+                filter: 'blur(0px)',
               },
               0.12
             )
@@ -320,8 +356,8 @@ export default function GalleryComponent(props: GalleryProps) {
                 ? currentIndex + 1
                 : 0
               : currentIndex > 0
-              ? currentIndex - 1
-              : slidesEls.length - 1;
+                ? currentIndex - 1
+                : slidesEls.length - 1;
 
           performNavigation(prevIndex, currentIndex, direction);
         };
@@ -354,7 +390,7 @@ export default function GalleryComponent(props: GalleryProps) {
               setIsAnimatingState(false);
               setCurrentIndexState(nextIndex);
               onSlideChange?.(nextIndex);
-            }
+            },
           });
           timelineRef.current = tl;
 
@@ -368,7 +404,7 @@ export default function GalleryComponent(props: GalleryProps) {
               opacity: 0,
               duration: 0.7,
               stagger: 0.05,
-              ease: 'power2.in'
+              ease: 'power2.in',
             },
             0
           );
@@ -382,13 +418,13 @@ export default function GalleryComponent(props: GalleryProps) {
             opacity: 0,
             y: '0%',
             x: '0%',
-            transformOrigin: 'center center'
+            transformOrigin: 'center center',
           });
 
           gsap.set(nextImage, {
             scale: zoomDirection === 1 ? 1.3 : 0.8,
             opacity: 0.5,
-            transformOrigin: 'center center'
+            transformOrigin: 'center center',
           });
 
           // Animate current slide out
@@ -397,7 +433,7 @@ export default function GalleryComponent(props: GalleryProps) {
             {
               scale: zoomDirection === 1 ? 1.3 : 0.7,
               opacity: 0,
-              ease: 'zoomOut'
+              ease: 'zoomOut',
             },
             0.2
           );
@@ -407,7 +443,7 @@ export default function GalleryComponent(props: GalleryProps) {
             currentImage,
             {
               scale: zoomDirection === 1 ? 0.8 : 1.3,
-              ease: 'zoomOut'
+              ease: 'zoomOut',
             },
             0.2
           );
@@ -418,7 +454,7 @@ export default function GalleryComponent(props: GalleryProps) {
             {
               scale: 1,
               opacity: 1,
-              ease: 'bounceOut'
+              ease: 'bounceOut',
             },
             0.4
           );
@@ -428,7 +464,7 @@ export default function GalleryComponent(props: GalleryProps) {
             {
               scale: 1,
               opacity: 1,
-              ease: 'zoomIn'
+              ease: 'zoomIn',
             },
             0.4
           );
@@ -445,7 +481,7 @@ export default function GalleryComponent(props: GalleryProps) {
               duration: 1,
               stagger: 0.1,
               ease: 'textReveal',
-              delay: 0.3
+              delay: 0.3,
             },
             0.7
           );
@@ -501,8 +537,16 @@ export default function GalleryComponent(props: GalleryProps) {
         };
 
         // Always-on listeners for tap/click
-        document.addEventListener('touchstart', onTouchStart as any, { passive: true } as any);
-        document.addEventListener('touchend', onTouchEnd as any, { passive: true } as any);
+        document.addEventListener(
+          'touchstart',
+          onTouchStart as any,
+          { passive: true } as any
+        );
+        document.addEventListener(
+          'touchend',
+          onTouchEnd as any,
+          { passive: true } as any
+        );
 
         // Conditionally intercept wheel/keyboard
         if (interceptScroll) {
@@ -533,14 +577,17 @@ export default function GalleryComponent(props: GalleryProps) {
       timelineRef.current = null;
       ctx.revert();
     };
-  }, [interceptScroll]);
+  }, [onSlideChange, interceptScroll]);
 
   // Optional autoplay
   useEffect(() => {
     if (!autoPlay) return;
-    const id = window.setInterval(() => {
-      if (!isAnimatingState) navigateRef.current?.(1);
-    }, Math.max(2000, autoPlayDuration));
+    const id = window.setInterval(
+      () => {
+        if (!isAnimatingState) navigateRef.current?.(1);
+      },
+      Math.max(2000, autoPlayDuration)
+    );
     return () => window.clearInterval(id);
   }, [autoPlay, autoPlayDuration, isAnimatingState]);
 
@@ -564,7 +611,7 @@ export default function GalleryComponent(props: GalleryProps) {
     <div
       className={`${styles.wrapper} ${className ?? ''}`}
       ref={rootRef}
-      onClick={(e) => {
+      onClick={e => {
         // Ignore the synthetic click that follows a touch tap
         let now = 0;
         try {
@@ -580,7 +627,7 @@ export default function GalleryComponent(props: GalleryProps) {
         if (navigateRef.current) navigateRef.current(dir);
         else navigateFallback(dir);
       }}
-      onPointerUp={(e) => {
+      onPointerUp={e => {
         // Ghost-tap guard
         let now = 0;
         try {
@@ -600,7 +647,7 @@ export default function GalleryComponent(props: GalleryProps) {
       {/* Invisible nav zones to reliably capture clicks */}
       <div
         className="nav-zone left"
-        onClick={(e) => {
+        onClick={e => {
           e.stopPropagation();
           if (navigateRef.current) navigateRef.current(-1);
           else navigateFallback(-1);
@@ -608,7 +655,7 @@ export default function GalleryComponent(props: GalleryProps) {
       />
       <div
         className="nav-zone right"
-        onClick={(e) => {
+        onClick={e => {
           e.stopPropagation();
           if (navigateRef.current) navigateRef.current(1);
           else navigateFallback(1);
@@ -616,7 +663,7 @@ export default function GalleryComponent(props: GalleryProps) {
       />
       <div
         className="slideshow"
-        onClick={(e) => {
+        onClick={e => {
           // Safety: handle clicks on slideshow explicitly and stop bubbling to avoid double-trigger
           e.stopPropagation();
           let now = 0;
@@ -628,7 +675,9 @@ export default function GalleryComponent(props: GalleryProps) {
           if (now - lastTapTimeRef.current < 350) return;
 
           const rect = rootRef.current?.getBoundingClientRect();
-          const midX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+          const midX = rect
+            ? rect.left + rect.width / 2
+            : window.innerWidth / 2;
           const dir = (e as any).clientX < midX ? -1 : 1;
           if (navigateRef.current) navigateRef.current(dir);
           else navigateFallback(dir);
@@ -648,7 +697,7 @@ export default function GalleryComponent(props: GalleryProps) {
               style={{
                 backgroundImage: s.imageUrl.startsWith('url(')
                   ? s.imageUrl
-                  : `url(${s.imageUrl})`
+                  : `url(${s.imageUrl})`,
               }}
               aria-hidden="true"
             />
@@ -660,8 +709,6 @@ export default function GalleryComponent(props: GalleryProps) {
         ))}
       </div>
 
-      
-
       <div className="slide-counter">
         <div className="counter-container">
           <div className="counter-strip">
@@ -670,7 +717,7 @@ export default function GalleryComponent(props: GalleryProps) {
         </div>
         <div className="counter-separator"></div>
         <div className="counter-total">
-          {(slides.length < 10 ? `0${slides.length}` : `${slides.length}`)}
+          {slides.length < 10 ? `0${slides.length}` : `${slides.length}`}
         </div>
       </div>
 
@@ -681,7 +728,7 @@ export default function GalleryComponent(props: GalleryProps) {
 
       <CustomCursor
         targetRef={rootRef as unknown as React.RefObject<HTMLElement>}
-        onDirectionChange={(direction) => {
+        onDirectionChange={direction => {
           cursorDirectionRef.current = direction;
         }}
         size={60}

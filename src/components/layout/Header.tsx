@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
- 
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,14 +25,17 @@ export default function Header() {
           backgroundColor: 'rgba(255, 255, 255, 0.06)',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',
-          border: '1px solid rgba(255, 255, 255, 0.3)'
+          border: '1px solid rgba(255, 255, 255, 0.3)',
         }}
       >
         <nav className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-4">
           <div className="flex justify-between items-center h-15 font-bricolage-grotesque">
             {/* Logo/Brand */}
             <div className="flex-shrink-0">
-              <Link href="/" className="text-md sm:text-lg font-semibold text-white hover:text-gray-300 transition-colors">
+              <Link
+                href="/"
+                className="text-md sm:text-lg font-semibold text-white hover:text-gray-300 transition-colors"
+              >
                 Shabeeb CS
               </Link>
             </div>
@@ -41,7 +43,7 @@ export default function Header() {
             {/* Desktop Navigation */}
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-8">
-                {navItems.map((item) => (
+                {navItems.map(item => (
                   <Link
                     key={item.name}
                     href={item.href}
@@ -134,7 +136,7 @@ export default function Header() {
                     backgroundColor: '#1e202050',
                     backdropFilter: 'blur(20px)',
                     WebkitBackdropFilter: 'blur(20px)',
-                    border: '1px solid rgba(255, 255, 255, 0.3)'
+                    border: '1px solid rgba(255, 255, 255, 0.3)',
                   }}
                   initial={{ opacity: 0, y: -8, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -142,7 +144,7 @@ export default function Header() {
                   transition={{ duration: 0.2, ease: 'easeOut' }}
                 >
                   <ul className="flex flex-col gap-2">
-                    {navItems.map((item) => (
+                    {navItems.map(item => (
                       <li key={item.name}>
                         <Link
                           href={item.href}

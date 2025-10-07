@@ -15,13 +15,7 @@ export const useCursor = (
   config: CursorConfig = {},
   targetRef?: React.RefObject<HTMLElement>
 ) => {
-  const {
-    size = 60,
-    hideDelay = 2000,
-    smoothness = 0.1,
-    borderOpacity = 0.3,
-    enableOnTouch = false
-  } = config;
+  const { hideDelay = 2000, smoothness = 0.1, enableOnTouch = false } = config;
 
   const cursorRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -46,7 +40,7 @@ export const useCursor = (
     gsap.to(cursorRef.current, {
       scale: 1,
       duration: 0.3,
-      ease: 'back.out(1.7)'
+      ease: 'back.out(1.7)',
     });
   }, [enableOnTouch]);
 
@@ -57,7 +51,7 @@ export const useCursor = (
     gsap.to(cursorRef.current, {
       scale: 0,
       duration: 0.3,
-      ease: 'power2.inOut'
+      ease: 'power2.inOut',
     });
   }, []);
 
@@ -72,7 +66,7 @@ export const useCursor = (
         left: x,
         top: y,
         duration: smoothness,
-        ease: 'power2.out'
+        ease: 'power2.out',
       });
 
       // Update direction based on target element's center (fallback to window center)
@@ -129,7 +123,14 @@ export const useCursor = (
         hideTimeoutRef.current = null;
       }
     };
-  }, [showCursor, hideCursor, updatePosition, hideDelay, enableOnTouch, targetRef]);
+  }, [
+    showCursor,
+    hideCursor,
+    updatePosition,
+    hideDelay,
+    enableOnTouch,
+    targetRef,
+  ]);
 
   return {
     cursorRef,
@@ -138,6 +139,6 @@ export const useCursor = (
     position,
     showCursor,
     hideCursor,
-    updatePosition
+    updatePosition,
   };
 };

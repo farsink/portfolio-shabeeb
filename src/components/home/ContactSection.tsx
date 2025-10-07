@@ -22,12 +22,12 @@ const thumbs = [
 
 /**
  * ContactSection Component
- * 
+ *
  * A full-screen contact section with:
  * - Left side: Contact information (heading, tagline, email, location)
  * - Right side: Contact form with name, email, and message fields
  * - Bottom: Footer gallery with squared image tiles
- * 
+ *
  * Design features:
  * - Dark background (#0a0a0a) for high contrast
  * - Minimal input styling with bottom borders only
@@ -36,7 +36,7 @@ const thumbs = [
  * - Optimized images using Next.js Image component with proper sizes
  */
 export default function ContactSection() {
-  const onSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
+  const onSubmit: React.FormEventHandler<HTMLFormElement> = e => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     // TODO: Wire up to actual email service or API endpoint
@@ -44,12 +44,14 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="snap-section three bg-transparent text-white relative"id='contact'>
+    <section
+      className="snap-section three bg-transparent text-white relative"
+      id="contact"
+    >
       <div className="flex flex-col">
         {/* Main Content Area */}
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-start">
-            
             {/* Left Column: Contact Information */}
             <div className="space-y-9 p-10 md:p-15 text-left">
               <div>
@@ -67,11 +69,11 @@ export default function ContactSection() {
                   <div className="uppercase text-xs sm:text-sm text-gray-500 font-semibold tracking-widest mb-2">
                     E-mail
                   </div>
-                  <a 
-                    href="mailto:create@bryanminear.com" 
+                  <a
+                    href="mailto:shabeebphotograpghy@gmail.com"
                     className="text-base sm:text-lg text-gray-200 hover:text-white transition-colors duration-200"
                   >
-                    create@bryanminear.com
+                    shabeebphotography@gmail.com
                   </a>
                 </div>
                 <div>
@@ -79,14 +81,18 @@ export default function ContactSection() {
                     Location
                   </div>
                   <div className="text-base sm:text-lg text-gray-200">
-                    Michigan, US
+                    Doha, Qater
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Right Column: Contact Form */}
-            <form onSubmit={onSubmit} className="w-full space-y-8 px-10 pb-15 md:p-15" aria-label="Contact form">
+            <form
+              onSubmit={onSubmit}
+              className="w-full space-y-8 px-10 pb-15 md:p-15"
+              aria-label="Contact form"
+            >
               {/* Name Input */}
               <div>
                 <label htmlFor="name" className="sr-only">
@@ -151,17 +157,17 @@ export default function ContactSection() {
         <div className="w-full absolute bottom-0 left-0 right-0">
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-0">
             {thumbs.map((src, i) => (
-              <div 
-                key={i} 
+              <div
+                key={i}
                 className={`relative aspect-square overflow-hidden bg-gray-900 ${
                   i >= 4 ? 'hidden sm:block' : ''
                 }`}
               >
-                <Image 
-                  src={src} 
-                  alt={`Gallery thumbnail ${i + 1}`} 
-                  fill 
-                  className="object-cover hover:scale-110 transition-transform duration-300" 
+                <Image
+                  src={src}
+                  alt={`Gallery thumbnail ${i + 1}`}
+                  fill
+                  className="object-cover hover:scale-110 transition-transform duration-300"
                   sizes="(min-width: 1024px) 10vw, (min-width: 768px) 12.5vw, (min-width: 640px) 16.6vw, 25vw"
                   loading="lazy"
                 />

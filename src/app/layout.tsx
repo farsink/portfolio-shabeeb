@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import {  Bricolage_Grotesque , Oswald } from 'next/font/google';
+import { Bricolage_Grotesque, Oswald } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Background from '@/components/layout/background';
 import AppMain from '@/components/layout/AppMain';
-
-
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: '--font-bricolage-grotesque',
@@ -13,10 +11,10 @@ const bricolageGrotesque = Bricolage_Grotesque({
 });
 
 const Oswalad = Oswald({
-  variable : '--font-oswald',
-  subsets:['latin'],
-  weight : ['200' , '300' ,'500' , '700']
-})
+  variable: '--font-oswald',
+  subsets: ['latin'],
+  weight: ['200', '300', '500', '700'],
+});
 
 export const metadata: Metadata = {
   title: 'Shabeeb CS',

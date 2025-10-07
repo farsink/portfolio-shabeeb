@@ -21,12 +21,12 @@ export const CustomCursor: React.FC<CursorProps> = ({
   size = 60,
   hideDelay = 2000,
   arrows = { prev: '←', next: '→' },
-  targetRef
+  targetRef,
 }) => {
   const { cursorRef, isVisible, direction } = useCursor(
     {
       size,
-      hideDelay
+      hideDelay,
     },
     targetRef
   );
@@ -41,7 +41,7 @@ export const CustomCursor: React.FC<CursorProps> = ({
     marginTop: `${-size / 2}px`,
     marginLeft: `${-size / 2}px`,
     // Allow clicks to pass through to underlying gallery
-    pointerEvents: 'none'
+    pointerEvents: 'none',
   } as React.CSSProperties;
 
   return (
